@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me - 149641 Mohammad Khashashneh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="contact.html" class="active">Contact Me</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <h2>Contact Me</h2>
+            <p>Please fill out the form below to get in touch with me.</p>
+
+            <form id="contactForm" onsubmit="return validateAndSubmit(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name:</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address">
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country:</label>
+                    <input type="text" id="country" name="country" placeholder="Enter your country">
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Comments / Message:</label>
+                    <textarea id="comments" name="comments" rows="5" placeholder="Enter your comments or message"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mohammad Ahmad Hussain Khashashneh | Jordan University of Science and Technology</p>
+    </footer>
+
+    <!-- JavaScript Validation -->
+    <script>
+        function validateAndSubmit(event) {
+            event.preventDefault(); // Prevent form from submitting normally
+
+            var fullName = document.getElementById("fullName").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var country = document.getElementById("country").value.trim();
+            var comments = document.getElementById("comments").value.trim();
+
+            if (fullName === "" || email === "" || country === "" || comments === "") {
+                alert("Please fill in all fields before submitting the form.");
+                return false;
+            }
+
+            alert("Thank you, " + fullName + "! Your message has been submitted successfully.");
+            document.getElementById("contactForm").reset();
+            return true;
+        }
+    </script>
+
+</body>
+</html>
